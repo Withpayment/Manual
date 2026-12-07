@@ -491,7 +491,7 @@ function showDetail(x,push=true){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function installCard(a,q){const x=a[0],name=x.p.split(" › ").slice(-1)[0];return '<div class="card" data-guide="'+encodeURIComponent(x.p)+'" role="button" tabindex="0"><div class="badges"><span class="badge-type badge-menu">🔧 설치 가이드</span><span class="badge-dev">'+esc(x.v+" · "+x.d)+'</span></div><div class="nm">'+hl(name,q)+'</div><div class="path">'+esc(x.p)+'</div><div class="go">설치 절차 '+a.length+'단계 모두 보기 ›</div></div>'}
+function installCard(a,q){const x=a[0],name=x.p.split(" › ").slice(-1)[0];return '<div class="card" data-guide="'+encodeURIComponent(x.p)+'" role="button" tabindex="0"><div class="badges"><span class="badge-type badge-menu">🔧 설치 가이드</span><span class="badge-dev">'+esc(x.v+" · "+x.d)+'</span></div><div class="nm">'+hl(name,q)+'</div><div class="path">'+esc(x.p)+'</div><div class="go">설치 단계 '+a.filter(it=>/^\d+\./.test(it.n)).length+'개 모두 보기 ›</div></div>'}
 function openInstallGuide(p,push=true){const a=INST.get(p);if(!a)return;if(push&&!restoringUrl){const u=currentUrl();u.searchParams.set("guide",p);history.pushState({lens:true,lensDetail:true},"",u)}$("home").style.display="none";$("th").style.display=$("tree").style.display="none";$("res").innerHTML='<button class="back">← 목록으로 돌아가기</button><div class="card big"><div class="badges"><span class="badge-type badge-menu">🔧 공식 설치 가이드</span></div><div class="nm">'+esc(p.split(" › ").slice(-1)[0])+'</div><div class="path">'+esc(p)+'</div>'+a.map(it=>'<div class="row"><div class="nm" style="font-size:15px">'+esc(it.n)+'</div>'+chips(it.o,it.st)+nte(it.nt)+'</div>').join("")+'</div>';window.scrollTo({top:0,behavior:"smooth"})}
 $("res").onclick=e=>{
   if(e.target.closest("a.source-link"))return;
