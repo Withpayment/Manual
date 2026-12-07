@@ -457,7 +457,7 @@ function search(){
   }
 
   let h=sugg(q);
-  if(installMatches.length)h+='<div class="note">🔧 토스 설치 가이드 '+installMatches.length+'개 경로</div>'+installMatches.slice(0,40).map(a=>installCard(a,q)).join("");
+  if(installMatches.length)h+='<div class="note">🔧 토스 설치 가이드 '+installMatches.length+'개 경로</div>'+installMatches.map(a=>installCard(a,q)).join("");
   // 문제 해결 결과가 있으면 상단/통합 영역에 명확히 구분하여 표시
   if(fixMatches.length){
     h+=`<div class="note">🛠️ 문제 해결 가이드 <b>${fixMatches.length}건</b></div>`+fixMatches.map(x=>fcard(x,q)).join("");
