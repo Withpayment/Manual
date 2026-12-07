@@ -17,6 +17,7 @@
 - kpn-tosspos-2026-feature-navigation.md
 - kpn-tosspos-loyalty-navigation.md
 - kpn-tosspos-naver-review-navigation.md
+- kpn-toss-kiosk-menu.md
 - kpn-toss-install-verified-fix.md
 - kpn-toss-install-peripherals-navigation.md
 - kpn-toss-install-device-navigation.md
