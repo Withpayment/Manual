@@ -191,7 +191,7 @@ function LENS_PARSE(t,f,VANS,FX,W){
    if(d==="테이블오더"){
     const parts=p.split(" › ");
     if(["아임유 UP오더","아임유 UP오더 TAG(NFC)","IMUPOS"].includes(parts[0]))continue;
-    if(parts[0]!=="업오더(아임유)")p="업오더(아임유) › "+p;
+    if(!["업오더(아임유)","토스오더"].includes(parts[0]))p="업오더(아임유) › "+p;
    }
    (VANS[v]=VANS[v]||{});(VANS[v][d]=VANS[v][d]||[]).push({p,i:b.items,m:b.meta["모델"]||H["모델"]||"",k:b.meta["키워드"]||""});
   }
@@ -220,7 +220,7 @@ const flat=[];let fv="전체",fd="전체";
 Object.entries(VANS).forEach(([v,ds])=>Object.entries(ds).forEach(([d,gs])=>gs.forEach(g=>g.i.forEach(([n,o,nt])=>flat.push({v,d,n,o,nt:nt||"",st:g.t,p:g.p,m:g.m||"",k:g.k||""})))));
 const INST=new Map();
 flat.filter(x=>x.p.startsWith("토스POS › 설치하기 ›")).forEach(x=>{if(!INST.has(x.p))INST.set(x.p,[]);INST.get(x.p).push(x)});
-const $=id=>document.getElementById(id),norm=s=>s.toLowerCase().replace(/\s+/g,"");
+const $=id=>document.getElementById(id),norm=s=>s.normalize("NFKC").toLowerCase().replace(/\s+/g,"");
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function hl(s,q){s=esc(s);if(!q)return s;const i=s.toLowerCase().indexOf(q.toLowerCase());return i<0?s:s.slice(0,i)+"<mark>"+s.slice(i,i+q.length)+"</mark>"+s.slice(i+q.length)}
 const chips=(o,st)=>/^https?:\/\/[^\s"'<>]+$/.test(o)?'<div class="opt"><a class="source-link" href="'+esc(o)+'" target="_blank" rel="noopener noreferrer">원문 자료 열기 ↗</a></div>':o&&(st||o.includes(">"))?'<div class="opt st">'+o.split(">").map(x=>"<span>"+esc(x.trim())+"</span>").join("<i>›</i>")+"</div>":o?'<div class="opt">'+o.split("|").map(x=>"<span>"+esc(x)+"</span>").join("")+"</div>":"";
@@ -241,13 +241,13 @@ function gview(m,q,nc){const M=new Map();m.forEach(x=>{const k=x.v+"|"+x.d+"|"+m
  return '<div class="note">'+m.length+'건'+(L.length<m.length?" · 같은 이름은 묶어서 "+L.length+"개로 표시":"")+'</div>'+L.map(a=>a.length==1?card(a[0],q):gcard(a,q)).slice(0,nc?99:20).join("")+(!nc&&L.length>20?(MORE=L.slice(20).map(a=>a.length==1?card(a[0],q):gcard(a,q)).join(""),'<button class="back more">더 보기 ('+(L.length-20)+'개 더)</button>'):"")}
 function key(x){return encodeURIComponent([x.v,x.d,x.p,x.n].join("|"))}
 function card(x,q){return '<div class="card" data-k="'+key(x)+'"><div class="nm"><span class="tag">'+tg(x)+'</span>'+hl(x.n,q)+'</div><div class="path">'+esc(x.p)+'</div>'+chips(x.o,x.st)+nte(x.nt)+kmb(x.n)+'<div class="go">이 항목만 보기 ›</div></div>'}
-const SYN=[["주방전표","주문서","주방용"],["느려","느림","느리","버벅","렉","지연","속도"],["연결","접속","끊김","끊겨"],["취소","반품","환불","승인취소","결제취소"],["재출력","재발행","재인쇄","다시출력","재프린트","다시뽑"],["영수증","전표","레시트"],["마감","정산","영업마감","일정산"],["할부","개월"],["현금영수증","소득공제","지출증빙","자진발급"],["서명","싸인","사인","서명패드"],["프린터","인쇄","출력","나와","나와요","나옴","나오","용지"],["비밀번호","암호","패스워드"],["부가세","부가가치세","vat","세금"],["면세","비과세"],["봉사료","팁","서비스료"],["포인트","적립","마일리지"],["개점","오픈","영업시작"],["소리","사운드","부저","알림음"],["밝기","화면밝기","밝게","어둡"],["통신","네트워크","인터넷","랜","lan"],["카드기","리더기"],["키인","수기","카드번호입력"],["금전통","돈통","캐시드로어"],["상품","품목"],["할인","디씨","dc"],["잔액","잔돈","거스름돈"],["초기화","리셋","리부팅"]];
+const SYN=[["포스","pos"],["키오스크","무인주문기"],["테이블오더","테이블주문"],["카드단말기","카드리더기","결제단말기"],["프론트","토스프론트"],["주방전표","주문서","주방용"],["느려","느림","느리","버벅","렉","지연","속도"],["연결","접속","끊김","끊겨"],["취소","반품","환불","승인취소","결제취소"],["재출력","재발행","재인쇄","다시출력","재프린트","다시뽑"],["영수증","전표","레시트"],["마감","정산","영업마감","일정산"],["할부","개월"],["현금영수증","소득공제","지출증빙","자진발급"],["서명","싸인","사인","서명패드"],["프린터","인쇄","출력","나와","나와요","나옴","나오","용지"],["비밀번호","암호","패스워드"],["부가세","부가가치세","vat","세금"],["면세","비과세"],["봉사료","팁","서비스료"],["포인트","적립","마일리지"],["개점","오픈","영업시작"],["소리","사운드","부저","알림음"],["밝기","화면밝기","밝게","어둡"],["통신","네트워크","인터넷","랜","lan"],["카드기","리더기"],["키인","수기","카드번호입력"],["금전통","돈통","캐시드로어"],["상품","품목"],["할인","디씨","dc"],["잔액","잔돈","거스름돈"],["초기화","리셋","리부팅"]];
 const STOP=new Set(["안","못","좀","어떻게","어떡해","뭐","어디","어디서","방법","하는","할","때","경우","있나요","없어요","않아요","해야","그냥","저기","혹시","안돼요","안되요","안돼","안되","안됨","안돼서","안되나요","안되는데","안나와","안나옴","안나와요","않나요","다시","싶어요","싶은데","싶어","뽑고","주세요","알려줘","알려주세요"]);
 const SUF=["하고싶어요","하고싶은데","해야돼요","해야해요","하려면","하려고","하는법","해주세요","해줘요","안나와요","안돼요","안되요","안나와","안나옴","나와요","되나요","하나요","합니다","에서","에게","한테","까지","부터","이랑","으로","하면","해요","돼요","안됨","안돼","안되","이","가","은","는","을","를","에","도","만","로","좀","요","의","와","과"];
 const ALIAS=[[["영수증 재출력","영수증 다시","영수증 한번 더","영수증 또","영수증 재발급"],["영수증재발행","직전거래재인쇄","이전거래재인쇄","직전 결제 보기"]],[["카드 취소","결제 취소","승인 취소","환불","반품"],["결제취소시","결제 취소","직전거래취소","신용취소","직전취소"]],[["마감","하루 끝","영업 끝","정산"],["영업마감","정산요청","일일집계"]],[["카드 결제","카드 승인","카드로 결제"],["신용카드결제"]],[["현금영수증"],["현금영수증(판매자입력)","현금영수증(손님입력)","소비자소득공제","사업자지출증빙","자진발급"]],[["할부"],["신용카드결제(할부)","할부입력유무"]],[["영수증 안 나와","영수증 안나와","출력 안","프린터 안 나와","인쇄 안","프린트 안"],["테스트 프린트","영수증 기본 출력 설정","프린터용지경고음","고객용전표출력"]]];
 let MORE="";
 function stem(t){for(const x of SUF){if(t.length>x.length+1&&t.endsWith(x))return t.slice(0,-x.length)}return t}
-function toks(q,keep){return q.toLowerCase().split(/[^0-9a-z가-힣]+/).filter(Boolean).map(stem).filter(t=>keep||!STOP.has(t))}
+function toks(q,keep){return q.normalize("NFKC").toLowerCase().replace(/무인\s+주문기|테이블\s+(?:오더|주문)|카드\s+(?:단말기|리더기)|결제\s+단말기/g,t=>t.replace(/\s+/g,"")).split(/[^0-9a-z가-힣]+/).filter(Boolean).map(stem).filter(t=>keep||!STOP.has(t))}
 function exp(t){const E=new Set([t]);SYN.forEach(g=>{if(g.includes(t))g.forEach(x=>E.add(x));else g.forEach(m=>{if(m.length>=2&&t.length>m.length&&t.includes(m))g.forEach(m2=>{if(m2!=m)E.add(t.split(m).join(m2))})})});return[...E]}
 function scr(nn,pp,rr,T,Q){let s=0;for(const E of T){let b=0;for(const e of E){const v=nn==e?14:nn.startsWith(e)?10:nn.includes(e)?8:pp.includes(e)?3:rr.includes(e)?2:0;if(v>b)b=v}if(!b)return 0;s+=b}return s+(Q&&nn.includes(Q)?10:0)}
 function bg(e,h){if(e.length<3)return h.includes(e)?1:0;let c=0;for(let i=0;i<e.length-1;i++)if(h.includes(e.slice(i,i+2)))c++;return c/(e.length-1)}
@@ -277,7 +277,7 @@ function tree(){let t="";const fx=docType=="fix",hasQ=!!$("q").value.trim();$("t
  Object.entries(VANS).forEach(([v,ds])=>{if(fv!="전체"&&v!=fv)return;
   Object.entries(ds).forEach(([d,gs])=>{if(fd!="전체"&&d!=fd)return;
    const root={items:[],ch:[]};let oc=0;
-   gs.filter(g=>!fmod||g.p.startsWith(fmod)).forEach(g=>{let cur=root;g.p.split(" › ").forEach(p=>{let c=cur.ch.find(x=>x.name==p);if(!c){c={name:p,items:[],ch:[],o:oc++};cur.ch.push(c)}cur=c});g.i.forEach(i=>cur.items.push([i[0],i[1],i[2],g.t,encodeURIComponent([v,d,g.p,i[0]].join("|")),oc++]))});
+   gs.filter(g=>!fmod||g.p.startsWith(fmod)||(g.m||"").startsWith(fmod)).forEach(g=>{let cur=root;g.p.split(" › ").forEach(p=>{let c=cur.ch.find(x=>x.name==p);if(!c){c={name:p,items:[],ch:[],o:oc++};cur.ch.push(c)}cur=c});g.i.forEach(i=>cur.items.push([i[0],i[1],i[2],g.t,encodeURIComponent([v,d,g.p,i[0]].join("|")),oc++]))});
    t+='<details><summary>'+v+' › '+d+' <small>'+cnt(root)+'</small></summary>'+(gs.length?body(root):'<div class="empty">내용 준비중</div>')+'</details>'})});
  $("tree").innerHTML=t}
 const FX=__D.FX;
@@ -299,6 +299,7 @@ const DEV=[
   {n:"무선단말기",s:"KIS · 단말기",v:"KIS",d:"단말기",i:"📶",m:"무선단말기"},
   {n:"토스 POS",s:"KPN · POS",v:"KPN",d:"POS",i:"🛒",m:"토스POS",img:IM[1]},
   {n:"FirstPos",s:"KPN · 포스·키오스크",v:"KPN",d:"전체",lb:"포스·키오스크",i:"🕹️",m:"FirstPos",img:IM[2]},
+  {n:"토스오더",s:"토스 · 테이블주문",v:"KPN",d:"테이블오더",i:"🍽️",m:"토스오더"},
   {n:"업오더",s:"KPN · 테이블오더",v:"KPN",d:"테이블오더",i:"🍽️",m:"업오더(아임유)"},
   {n:"토스 키오스크",s:"KPN · 키오스크",v:"KPN",d:"키오스크",lb:"전용 · 일반 · 프론트",i:"🖥️",m:"토스 키오스크"}
 ];
@@ -307,7 +308,7 @@ const CATS=[
   {id:"POS",ic:"🖥️",nm:"POS",sub:"이지포스 · 토스POS"},
   {id:"단말기",ic:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="16" height="26" rx="3"/><rect x="11" y="7" width="10" height="7" rx="1"/><path d="M12 19h2m4 0h2m-8 4h2m4 0h2"/></svg>',nm:"카드단말기",sub:"이지체크 · 토스 · 무선"},
   {id:"키오스크",ic:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="18" height="22" rx="2.5"/><rect x="10" y="6" width="12" height="13" rx="1"/><path d="M16 24.5v4m-6 1h12M14 22h4"/></svg>',nm:"키오스크",sub:"이지키오스크 · 토스 · FirstPos"},
-  {id:"테이블오더",ic:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="22" height="16" rx="2"/><path d="M9 9h14M9 13h8m-4 8v5m6-5v5M9 27h14"/><circle cx="22" cy="16" r="1"/></svg>',nm:"테이블오더",sub:"업오더(아임유)"}
+  {id:"테이블오더",ic:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="22" height="16" rx="2"/><path d="M9 9h14M9 13h8m-4 8v5m6-5v5M9 27h14"/><circle cx="22" cy="16" r="1"/></svg>',nm:"테이블오더",sub:"업오더 · 토스오더"}
 ];
 
 let docType="all"; // "all" | "menu" | "fix"
@@ -510,7 +511,7 @@ $("quick").innerHTML=QUICK.map(w=>'<button class="pill">'+w+'</button>').join(""
 $("quick").onclick=e=>{if(e.target.tagName=="BUTTON"){$("q").value=e.target.textContent;search();window.scrollTo({top:0,behavior:"smooth"})}};
 
 flat.forEach(x=>{x._n=norm(x.n);x._p=norm(x.p);x._r=norm(x.v+x.d+al(x)+x.nt+(x.m||"")+(x.k||"")+(x.o||"").replace(/\|/g," "))});
-FX.forEach(x=>{x._n=norm(x.t);x._p=norm(x.c);x._r=norm(x.k+" "+x.i.map(i=>i.join(" ")).join(" ")+x.v+x.d+(x.m||""))});
+FX.forEach(x=>{x._n=norm(x.t);x._p=norm(x.c);x._r=norm(x.k+" "+x.i.map(i=>i.join(" ")).join(" ")+x.v+x.d+(x.d2||"")+(x.m||""))});
 BIG=flat.map(x=>x._n+x._p+x._r).join("|")+FX.map(x=>x._n+x._p+x._r).join("|");
 // 검색·필터·상세 링크를 브라우저 주소에 기록한다.
 let restoringUrl=false;
