@@ -43,3 +43,4 @@
 - uporder-screen-navigation.md
 - uporder-troubleshooting-official.md
 - additions-fix.md
+- toss-official-device-guide.md
