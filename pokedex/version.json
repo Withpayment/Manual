@@ -1,8 +1,8 @@
 {
-  "versionCode": 25,
-  "versionName": "3.4",
-  "notes": "깃허브 조각 업데이트",
-  "sha256": "cbfcb96b621179d4c602126b05bc36e27f4162127b36a2a51047405fd8de57a2",
+  "versionCode": 26,
+  "versionName": "3.5",
+  "notes": "글자 인식 실시간화: 카드/손글씨를 비추면 자동으로 읽어요",
+  "sha256": "bc176b2de958dd6df378b7016a0611d077d6244dc2b61e1c97d991d868674bdb",
   "size": 33262024,
   "parts": [
     "https://raw.githubusercontent.com/Withpayment/Manual/main/pokedex/part00.b64",
