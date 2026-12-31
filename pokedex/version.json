@@ -1,0 +1,32 @@
+{
+  "versionCode": 25,
+  "versionName": "3.4",
+  "notes": "깃허브 조각 업데이트",
+  "sha256": "cbfcb96b621179d4c602126b05bc36e27f4162127b36a2a51047405fd8de57a2",
+  "size": 33262024,
+  "parts": [
+    "https://raw.githubusercontent.com/Withpayment/Manual/main/pokedex/part00.b64",
+    "https://raw.githubusercontent.com/Withpayment/Manual/main/pokedex/part01.b64",
+    "https://raw.githubusercontent.com/Withpayment/Manual/main/pokedex/part02.b64",
+    "https://raw.githubusercontent.com/Withpayment/Manual/main/pokedex/part03.b64",
+    "https://raw.githubusercontent.com/Withpayment/Manual/main/pokedex/part04.b64",
+    "https://raw.githubusercontent.com/Withpayment/Manual/main/pokedex/part05.b64",
+    "https://raw.githubusercontent.com/Withpayment/Manual/main/pokedex/part06.b64",
+    "https://raw.githubusercontent.com/Withpayment/Manual/main/pokedex/part07.b64",
+    "https://raw.githubusercontent.com/Withpayment/Manual/main/pokedex/part08.b64",
+    "https://raw.githubusercontent.com/Withpayment/Manual/main/pokedex/part09.b64",
+    "https://raw.githubusercontent.com/Withpayment/Manual/main/pokedex/part10.b64",
+    "https://raw.githubusercontent.com/Withpayment/Manual/main/pokedex/part11.b64",
+    "https://raw.githubusercontent.com/Withpayment/Manual/main/pokedex/part12.b64",
+    "https://raw.githubusercontent.com/Withpayment/Manual/main/pokedex/part13.b64",
+    "https://raw.githubusercontent.com/Withpayment/Manual/main/pokedex/part14.b64",
+    "https://raw.githubusercontent.com/Withpayment/Manual/main/pokedex/part15.b64",
+    "https://raw.githubusercontent.com/Withpayment/Manual/main/pokedex/part16.b64",
+    "https://raw.githubusercontent.com/Withpayment/Manual/main/pokedex/part17.b64",
+    "https://raw.githubusercontent.com/Withpayment/Manual/main/pokedex/part18.b64",
+    "https://raw.githubusercontent.com/Withpayment/Manual/main/pokedex/part19.b64",
+    "https://raw.githubusercontent.com/Withpayment/Manual/main/pokedex/part20.b64",
+    "https://raw.githubusercontent.com/Withpayment/Manual/main/pokedex/part21.b64",
+    "https://raw.githubusercontent.com/Withpayment/Manual/main/pokedex/part22.b64"
+  ]
+}
